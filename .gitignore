@@ -1,0 +1,28 @@
+# Secrets: never commit real credentials
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Terraform (Task 5): state can contain secrets
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+
+# Keys
+*.pem
+*.key

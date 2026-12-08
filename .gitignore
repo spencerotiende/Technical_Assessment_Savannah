@@ -17,11 +17,16 @@ venv/
 .vscode/
 .DS_Store
 
-# Terraform (Task 5): state can contain secrets
+# Terraform
+**/.terraform/
 *.tfstate
 *.tfstate.*
-.terraform/
 *.tfvars
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 
 # Keys
 *.pem

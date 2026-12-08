@@ -50,3 +50,10 @@ jobs:
           docker build \
             --tag sample-task-api:${{ github.sha }} \
             .
+      - name: Save Docker image
+        run: |
+          docker save \
+            --output sample-task-api-${{ github.sha }}.tar \
+            sample-task-api:${{ github.sha }}
+
+          ls -lh sample-task-api-${{ github.sha }}.tar

@@ -1,0 +1,59 @@
+#cloud-config
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - nginx
+  - ufw
+
+write_files:
+  - path: /var/www/html/index.html
+    owner: root:root
+    permissions: '0644'
+    content: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Azure Cloud Server</title>
+        <style>
+          body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+          }
+          .container { padding: 40px; max-width: 650px; }
+          h1 { color: #38bdf8; }
+          p { color: #cbd5e1; line-height: 1.7; }
+          .status {
+            display: inline-block;
+            background: #064e3b;
+            color: #6ee7b7;
+            padding: 10px 18px;
+            border-radius: 20px;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <h1>My First Azure Cloud Server!</h1>
+          <p>This website is hosted on an Ubuntu Linux VM deployed using Microsoft Azure.</p>
+          <p>Nginx was automatically installed and configured using cloud-init.</p>
+          <span class="status">Server is running successfully</span>
+        </div>
+      </body>
+      </html>
+
+runcmd:
+  - systemctl enable --now nginx
+  - ufw allow OpenSSH
+  - ufw allow 'Nginx Full'
+  - ufw --force enable

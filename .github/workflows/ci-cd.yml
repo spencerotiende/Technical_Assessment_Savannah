@@ -90,3 +90,12 @@ jobs:
               --auth-mode login \
               --query exists \
               --output tsv | grep -qx true
+      - name: Deploy to Azure VM
+        uses: azure/cli@v2
+        with:
+          inlineScript: |
+            az vm run-command invoke \
+              --resource-group savannah-rg \
+              --name savannah-web-server \
+              --command-id RunShellScript \
+              --scripts "bash /opt/sample-task-api/deploy.sh '${{ github.sha }}'"

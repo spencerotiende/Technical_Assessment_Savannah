@@ -68,3 +68,24 @@ jobs:
             sample-task-api:${{ github.sha }}
 
           ls -lh sample-task-api-${{ github.sha }}.tar
+
+      - name: Upload Docker image to Azure Blob Storage
+        uses: azure/cli@v2
+        with:
+          inlineScript: |
+            az storage blob upload \
+              --account-name savannahstorage17 \
+              --container-name assignment-files \
+              --name "sample-task-api-${{ github.sha }}.tar" \
+              --file "sample-task-api-${{ github.sha }}.tar" \
+              --auth-mode login \
+              --overwrite true \
+              --no-progress
+
+            az storage blob exists \
+              --account-name savannahstorage17 \
+              --container-name assignment-files \
+              --name "sample-task-api-${{ github.sha }}.tar" \
+              --auth-mode login \
+              --query exists \
+              --output tsv | grep -qx true

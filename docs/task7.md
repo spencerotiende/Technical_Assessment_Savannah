@@ -24,3 +24,6 @@ Tried trouble shooting by checking logs and even created a new data volum but wa
 AI
 Used it for grafana troubleshooting
 Used it to write prometheus.yml and alerts.yml
+
+Time
+1245-~1450hrs

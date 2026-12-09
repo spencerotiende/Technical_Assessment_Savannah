@@ -14,3 +14,6 @@ automating web server installation and landing page creation through cloud-init
 AI usage
 learning terraform
 providing commands to verify the vm ,ssh connectivity etc
+
+Time 
+2hrs 9min

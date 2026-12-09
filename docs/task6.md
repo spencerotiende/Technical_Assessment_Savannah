@@ -16,3 +16,6 @@ AI usage
 how to configure the auth between actions and azure using oidc
 writing the tests
 help me navigating the app registration sector in azure in order to set up the iodc
+
+Time
+3hrs 3min 
